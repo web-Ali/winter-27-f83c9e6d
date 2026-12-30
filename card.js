@@ -45,11 +45,12 @@ const photos=[
 let index=0, swipe
 const story=$('#story'),gallery=$('#gallery'),figure=$('figure')
 function show(id){
- for(const el of [$('#letter'),gallery,$('#mirror'),$('#final')])el.hidden=el.id!==id
+ for(const el of [$('#letter'),gallery,$('#game'),$('#mirror'),$('#final')])el.hidden=el.id!==id
  story.scrollTop=0
 }
 $('#open').onclick=()=>{
  if(!started)play()
+ played.clear()
  $('#music').hidden=false
  document.body.classList.add('reading')
  $('main').inert=$('#hearts').inert=true
@@ -68,6 +69,7 @@ function home(){
 $('#close').onclick=$('#again').onclick=home
 function slide(n){
  if(n<0)return show('letter')
+ if((n===3||n===6)&&n>index&&!played.has(n))return startGame(n)
  if(n>=photos.length){
  show('mirror');freeze();return
  }
@@ -199,3 +201,88 @@ $('#reveal').onclick=()=>{
  },j*500)
  return
  }
+
+const played=new Set()
+const pairs=$('#pairs'),resume=$('#resume'),result=$('#result')
+function startGame(n){
+ const memory=n===3
+ show('game')
+ $('#gameTitle').textContent=memory?'Идеальная пара':'На счёт три…'
+ $('#instructions').textContent=memory?'Открывай по две карточки и найди три пары.':'Давай включим фильм одновременно! Нажми кнопку, когда сердечко окажется в золотой рамке.'
+ pairs.hidden=!memory
+ $('#cinema').hidden=memory
+ result.textContent=''
+ resume.className=''
+ resume.textContent='Пропустить игру →'
+ resume.onclick=()=>{
+  played.add(n)
+  show('gallery')
+  slide(n)
+ }
+ if(memory)setupPairs()
+ else setupCinema()
+}
+function winGame(message){
+ result.textContent=message
+ resume.textContent='Дальше →'
+ resume.className='red'
+ burst(innerWidth/2,innerHeight*.44,true)
+}
+function setupPairs(){
+ const deck=['☕','🎬','🍿','☕','🎬','🍿']
+ for(let i=deck.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[deck[i],deck[j]]=[deck[j],deck[i]]
+ }
+ let first,locked=false,count=0
+ pairs.replaceChildren()
+ deck.forEach((icon,i)=>{
+  const card=document.createElement('button')
+  function cover(el){
+   el.classList.remove('up')
+   el.textContent='✦'
+   el.ariaLabel='Карточка '+el.dataset.number
+  }
+  card.dataset.number=i+1
+  cover(card)
+  card.onclick=()=>{
+   if(locked||card===first)return
+   card.textContent=icon
+   card.ariaLabel=icon
+   card.classList.add('up')
+   if(!first){first=card;return}
+   if(first.textContent===icon){
+    first.disabled=card.disabled=true
+    first=null
+    if(++count===3)winGame('Все нашли свою пару. И я тоже ♥')
+    else result.textContent='Найдено пар — '+count+' из 3'
+   }else{
+    locked=true
+    setTimeout(()=>{cover(card);cover(first);first=null;locked=false},720)
+   }
+  }
+  pairs.append(card)
+ })
+}
+function setupCinema(){
+ const cursor=$('#cursor'),target=$('#target'),playFilm=$('#playFilm')
+ target.style.width='30%'
+ playFilm.disabled=false
+ playFilm.textContent='▶ Включить фильм'
+ cursor.getAnimations().forEach(a=>a.cancel())
+ const motion=reduced?null:cursor.animate([{left:'0%'},{left:'100%'}],{duration:2100,direction:'alternate',iterations:Infinity})
+ let misses=0
+ playFilm.onclick=()=>{
+  const zone=target.getBoundingClientRect(),heart=cursor.getBoundingClientRect()
+  const x=heart.left+heart.width/2
+  if(x>=zone.left&&x<=zone.right){
+   motion?.cancel()
+   playFilm.disabled=true
+   playFilm.textContent='▶ Смотрим вместе'
+   winGame('Секунда в секунду! Кто идёт за попкорном?')
+  }else{
+   result.textContent=x<zone.left?'Я чуть поторопился. Ещё раз?':'Кажется, мы разминулись на секунду!'
+   target.style.width=Math.min(100,30+20*++misses)+'%'
+  }
+ }
+}
