@@ -95,3 +95,6 @@ h1{font-size: min(12vw,7.8vh);margin:.36em 0}
  article p{line-height:1.35;margin:.65em 0}
  article .sign{font-size:36px;margin:.4em 0}
 }
+@media(max-width:360px){
+ #album{padding:0 12px;gap:6px;font-size:15px;white-space:nowrap}
+}
