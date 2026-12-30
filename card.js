@@ -1,13 +1,13 @@
 const $ = s => document.querySelector(s)
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
-const audio = new Audio('song.mp3')
+const audio = new Audio('winter.mp3')
 audio.volume=.45
-audio.currentTime=15
+audio.loop=true
 let started=false
 function play(){audio.play().catch(()=>{$('#music').hidden=false})}
 audio.onplaying=()=>{started=true;$('#music').textContent='Ⅱ';$('#music').ariaLabel='Пауза'}
 audio.onpause=()=>{$('#music').textContent='♫';$('#music').ariaLabel='Включить музыку'}
-audio.onended=()=>{audio.currentTime=15;play()}
+
 $('#music').onclick=()=>audio.paused?play():audio.pause()
 
 const charms=[
@@ -35,7 +35,7 @@ charms.forEach(([word,x,y,size,mx,my,ms],i)=>{
 const photos=[
  [8,'Хочу ещё тысячу таких прогулок с тобой.','На скамейке в парке','84%'],
  [7,'А вот так ты смотришь, когда я уже попал в кадр.','Вдвоём у зеркала','50% 25%'],
- [6,'Два кофе с собой. А тебя бы я забрал навсегда.','Два стаканчика кофе','50% 39%'],
+ [6,'Два кофе с собой. Нам ещё серию досматривать.','Два стаканчика кофе','50% 39%'],
  [2,'Самая серьёзная пара в городе.','Серьёзные лица в зеркале','50% 0%'],
  [3,'Ладно, не самая.','Амина показывает большой палец'],
  [4,'Люблю, как ты улыбаешься краешками губ.','У витрины вечером','50% 14%'],
@@ -175,7 +175,7 @@ function freeze(){
 function reveal(){
  cleared=true;point=null;frost.classList.add('clear')
  $('#hint').textContent='Для тебя, Амина ♥'
- $('#reveal').textContent='А этой весной…'
+ $('#reveal').textContent='А в марте…'
  const r=frost.getBoundingClientRect()
  burst(r.x+r.width/2,r.y+r.height/2,false)
 }
@@ -199,5 +199,3 @@ $('#reveal').onclick=()=>{
  },j*500)
  return
  }
-
-
