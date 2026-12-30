@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#041837">
+<meta name="robots" content="noindex,nofollow">
+<title>Амина, с Новым годом! ♥</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+  <div class="year">2027</div>
+  <h1>С Новым годом,<span>Амина!</span></h1>
+  <button class="red" id="open"><svg width="23" height="21" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="22" height="16" rx="3"/><path d="m2 4 10 7 10-7"/></svg>Открыть письмо</button>
+</main>
+<div id="hearts"></div>
+<div id="shade"></div>
+<canvas aria-hidden="true"></canvas>
+<section id="story" hidden>
+<button class="round" id="close" aria-label="Закрыть">×</button>
+<article id="letter">
+<h2>Амина,</h2>
+<p>Я пересматривал наши фотографии и поймал себя на том, что улыбаюсь в телефон. Особенно там, где мы оба пытаемся сделать серьёзные лица.</p>
+<p>В новом году я хочу почаще видеть, как ты смеёшься. Хочу, чтобы у тебя получалось всё, о чём ты мне рассказываешь, и чтобы ты всегда знала, что я на твоей стороне.</p>
+<p>А ещё я впервые в жизни так сильно жду марта. Представляешь, уже этой весной я смогу сказать «моя жена» и буду говорить это про тебя.</p>
+<div class="sign">Люблю тебя ♥</div>
+<button class="red" id="album">Наши фотографии <span>→</span></button>
+</article>
+<div id="gallery" hidden>
+<h2>Мы с тобой</h2>
+<div id="stack"><figure><img id="photo" draggable="false" alt=""><figcaption aria-live="polite"></figcaption></figure></div>
+<nav><button class="round" id="prev" aria-label="Назад">‹</button><output></output><button class="round" id="next" aria-label="Дальше">›</button></nav>
+</div>
+<div id="mirror" hidden>
+<h2>Ещё кое-что…</h2>
+<p id="hint">Сотри иней с зеркала пальцем</p>
+<div id="glass">
+<div>Хочу, чтобы у нас дома было большое зеркало.<br><br>Нам с тобой ещё столько фотографий вместе делать!<br><span>♥</span></div>
+<canvas id="frost" aria-hidden="true"></canvas>
+</div>
+<button class="red" id="reveal">Открыть сразу</button>
+</div><div id="final" hidden>
+<svg width="116" height="80" viewBox="0 0 116 80" stroke="#ffda91" fill="none" stroke-width="3"><circle cx="40" cy="48" r="27"/><circle cx="76" cy="48" r="27"/><path d="m40 21-12-13 6-6h12l6 6zM28 8h24"/></svg>
+<h2>В марте мы станем<br>мужем и женой</h2>
+<p>А через год в этот самый день мы с тобой будем встречать наш первый Новый год в браке.</p>
+<p>Как же мне нравится об этом думать.</p>
+<div class="sign">С Новым годом, Амина!</div>
+<button class="red" id="again">Смотреть сначала</button>
+</div>
+</section>
+<button id="music" class="round" hidden aria-label="Включить музыку">♫</button>
+<script src="card.js"></script>
+</body></html>
+
